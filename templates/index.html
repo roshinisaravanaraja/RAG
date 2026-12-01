@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>RAG Document Assistant</title>
+</head>
+
+<body>
+
+    <h1>RAG Document Upload</h1>
+
+    <!-- Document Upload -->
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <input type="file" name="file" accept=".pdf,.txt" required>
+
+        <button type="submit">Upload & Process</button>
+
+    </form>
+
+    <p>{{ message }}</p>
+
+    <hr>
+
+    <!-- Question Answering -->
+
+    <h2>Ask Questions About Your Documents</h2>
+
+    <form action="/ask" method="POST">
+
+        <input
+            type="text"
+            name="question"
+            placeholder="Enter your question..."
+            value="{{ question or '' }}"
+            required
+        >
+
+        <button type="submit">Ask Gemini</button>
+
+    </form>
+
+    {% if error %}
+        <p>{{ error }}</p>
+    {% endif %}
+
+    {% if answer %}
+
+        <h3>Generated Answer</h3>
+
+        <p>{{ answer }}</p>
+
+        <h3>Retrieved Sources</h3>
+
+        {% for source in sources %}
+
+            <p>
+                File: {{ source.filename }}
+                |
+                Chunk: {{ source.chunk_number }}
+            </p>
+
+        {% endfor %}
+
+    {% endif %}
+
+</body>
+</html>
